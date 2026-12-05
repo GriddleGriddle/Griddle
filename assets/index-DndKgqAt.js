@@ -374,8 +374,12 @@ void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
       <a href="#/api/props"${e.startsWith(`api`)?` aria-current="page"`:``}>API</a>
       <a href="#/migrate/from-v1"${e.startsWith(`migrate`)?` aria-current="page"`:``}>Migrate</a>
       <a class="nav__archive" data-archive-link href="${g9}" target="_blank" rel="noopener"><span class="long">View legacy React docs</span><span class="short">Legacy docs</span> ${J9}</a>
+      <a class="nav__stars" href="https://github.com/GriddleGriddle/Griddle" target="_blank" rel="noopener" aria-label="Griddle on GitHub">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span data-star-count>Star</span>
+      </a>
     </nav>
-  </header>`,Q9=()=>`
+  </header>`,Q9=e=>e>=1e3?`${(e/1e3).toFixed(1).replace(/\.0$/,``)}k`:String(e),$9=`https://api.github.com/repos/GriddleGriddle/Griddle`,eS=`Star`,tS=null,nS=()=>(tS||=fetch($9).then(e=>{if(!e.ok)throw Error(String(e.status));return e.json()}).then(e=>{typeof e.stargazers_count==`number`&&(eS=Q9(e.stargazers_count))}).catch(()=>void 0),tS),rS=()=>{Y9.querySelectorAll(`[data-star-count]`).forEach(e=>{e.textContent=eS});let e=Y9.querySelector(`.nav__stars`);e&&e.setAttribute(`aria-label`,eS===`Star`?`Star Griddle on GitHub`:`Griddle on GitHub, ${eS} stars`)},iS=()=>{rS(),nS().then(rS)},aS=()=>`
   <footer class="footer">
     <p class="footer__copy">Griddle is MIT licensed. TanStack Table and Virtual are credited as prior art.</p>
     <div class="footer__links">
@@ -384,7 +388,7 @@ void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
       <a data-archive-link href="${g9}" target="_blank" rel="noopener">Legacy React docs ${J9}</a>
       <a href="https://github.com/GriddleGriddle/Griddle" target="_blank" rel="noopener">GitHub ${J9}</a>
     </div>
-  </footer>`,$9=e=>`<aside class="sidebar" aria-label="Documentation">`+C9.map(t=>{let n=S9.filter(e=>e.section===t);return`<h4>${t}</h4>`+n.map(t=>`<a href="#/${t.path}"${t.path===e?` aria-current="page"`:``}>${t.label}</a>`).join(``)}).join(``)+`<h4>Legacy</h4><a data-archive-link href="${g9}" target="_blank" rel="noopener">Legacy React docs ${J9}</a></aside>`,eS=e=>{let t=e.example;return`
+  </footer>`,oS=e=>`<aside class="sidebar" aria-label="Documentation">`+C9.map(t=>{let n=S9.filter(e=>e.section===t);return`<h4>${t}</h4>`+n.map(t=>`<a href="#/${t.path}"${t.path===e?` aria-current="page"`:``}>${t.label}</a>`).join(``)}).join(``)+`<h4>Legacy</h4><a data-archive-link href="${g9}" target="_blank" rel="noopener">Legacy React docs ${J9}</a></aside>`,sS=e=>{let t=e.example;return`
     <div class="demo" data-demo>
       <div class="demo__bar"><span class="demo__dot"></span>Live example, running the real component</div>
       <div class="demo__stage" data-stage></div>
@@ -393,7 +397,7 @@ void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
     <div class="source">
       <div class="source__bar"><span>${t.file}</span><button type="button" data-copy>Copy</button></div>
       <pre><code>${Vt(t.source.trim(),`ts`)}</code></pre>
-    </div>`},tS=e=>{let t=e.example;if(!t)return;let n=Y9.querySelector(`[data-stage]`),r=Y9.querySelector(`[data-log]`);r&&Ut(e=>{r.textContent+=`${e}\n`,r.scrollTop=r.scrollHeight}),X9.push(Q8(t.mod.Grid,t.mod.props,n)),X9.push(()=>Ut(null)),Y9.querySelector(`[data-copy]`)?.addEventListener(`click`,e=>{navigator.clipboard?.writeText(t.source).catch(()=>void 0),e.currentTarget.textContent=`Copied`})},nS=e=>{let t=q9(e.md),n=t;if(e.example){let r=t.indexOf(`<h2`);n=r===-1?t+eS(e):t.slice(0,r)+eS(e)+t.slice(r)}Y9.innerHTML=`${Z9(e.path)}<div class="docs">${$9(e.path)}<main class="content"><article class="prose">${n}</article></main></div>${Q9()}`,document.title=`${e.label} | Griddle 2 on Effect UI`,tS(e)},rS=`View legacy React docs`,iS=`(min-width: 1024px)`,aS=[[`Sort, filter and page`,`Click a header to sort, type to filter, move between pages. All of it works out of the box and starts from your config.`],[`100,000 rows`,`Virtual scrolling keeps only the visible rows in the page, so a large table stays responsive.`],[`Your columns, your cells`,`Set titles, order and visibility, render any cell, add class names and custom sort methods.`],[`Plugins`,`Replace or wrap any part of the grid, add actions, and keep your own state alongside the grid's.`],[`Events`,`Run code when the user filters, sorts or changes page, for example to load data from a server.`],[`Use it without a UI`,`The same sorting, filtering and paging as plain data, for tests, server code or another renderer.`]],oS=()=>{let e=S9.filter(e=>e.section===`Examples`);Y9.innerHTML=`${Z9(``)}
+    </div>`},cS=e=>{let t=e.example;if(!t)return;let n=Y9.querySelector(`[data-stage]`),r=Y9.querySelector(`[data-log]`);r&&Ut(e=>{r.textContent+=`${e}\n`,r.scrollTop=r.scrollHeight}),X9.push(Q8(t.mod.Grid,t.mod.props,n)),X9.push(()=>Ut(null)),Y9.querySelector(`[data-copy]`)?.addEventListener(`click`,e=>{navigator.clipboard?.writeText(t.source).catch(()=>void 0),e.currentTarget.textContent=`Copied`})},lS=e=>{let t=q9(e.md),n=t;if(e.example){let r=t.indexOf(`<h2`);n=r===-1?t+sS(e):t.slice(0,r)+sS(e)+t.slice(r)}Y9.innerHTML=`${Z9(e.path)}<div class="docs">${oS(e.path)}<main class="content"><article class="prose">${n}</article></main></div>${aS()}`,document.title=`${e.label} | Griddle 2 on Effect UI`,cS(e)},uS=`View legacy React docs`,dS=`(min-width: 1024px)`,fS=[[`Sort, filter and page`,`Click a header to sort, type to filter, move between pages. All of it works out of the box and starts from your config.`],[`100,000 rows`,`Virtual scrolling keeps only the visible rows in the page, so a large table stays responsive.`],[`Your columns, your cells`,`Set titles, order and visibility, render any cell, add class names and custom sort methods.`],[`Plugins`,`Replace or wrap any part of the grid, add actions, and keep your own state alongside the grid's.`],[`Events`,`Run code when the user filters, sorts or changes page, for example to load data from a server.`],[`Use it without a UI`,`The same sorting, filtering and paging as plain data, for tests, server code or another renderer.`]],pS=()=>{let e=S9.filter(e=>e.section===`Examples`);Y9.innerHTML=`${Z9(``)}
   <main>
     <div class="bg" data-bg aria-hidden="true"></div>
     <section class="hero">
@@ -404,7 +408,7 @@ void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
         <div class="hero__ctas">
           <a class="btn btn-primary" href="#/guide/quick-start">Quick start</a>
           <a class="btn btn-ghost" href="#/examples/basic">See examples</a>
-          <a class="btn btn-legacy" data-archive-link href="${g9}" target="_blank" rel="noopener">${rS} ${J9}</a>
+          <a class="btn btn-legacy" data-archive-link href="${g9}" target="_blank" rel="noopener">${uS} ${J9}</a>
         </div>
       </div>
       <div class="hero__grid" data-hero-grid>
@@ -414,7 +418,7 @@ void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
     </section>
     <section class="section">
       <h2>What you get</h2>
-      <dl class="features">${aS.map(([e,t])=>`<div><dt>${e}</dt><dd>${t}</dd></div>`).join(``)}</dl>
+      <dl class="features">${fS.map(([e,t])=>`<div><dt>${e}</dt><dd>${t}</dd></div>`).join(``)}</dl>
     </section>
     <section class="section">
       <h2>Examples</h2>
@@ -424,7 +428,7 @@ void main() { vUv = uv; gl_Position = vec4(position, 1.0); }
     <section class="section">
       <div class="legacy">
         <div><h2>Using the React version of Griddle?</h2><p>Its documentation is still online.</p></div>
-        <a class="btn btn-legacy" data-archive-link href="${g9}" target="_blank" rel="noopener">${rS} ${J9}</a>
+        <a class="btn btn-legacy" data-archive-link href="${g9}" target="_blank" rel="noopener">${uS} ${J9}</a>
       </div>
     </section>
-  </main>${Q9()}`,document.title=`Griddle v2, rebuilt for a modern age`,X9.push(I9(Y9.querySelector(`[data-bg]`)));let t=matchMedia(iS),n=Y9.querySelector(`[data-hero-grid] [data-stage]`),r=null,i=()=>{t.matches&&!r?r=Q8(G9,K9,n):!t.matches&&r&&(r(),r=null)};t.addEventListener(`change`,i),i(),X9.push(()=>{t.removeEventListener(`change`,i),r?.()})},sS=()=>{X9.forEach(e=>e()),X9=[];let e=location.hash.replace(/^#\/?/,``),t=S9.find(t=>t.path===e);e===``?oS():t?nS(t):Y9.innerHTML=`${Z9(``)}<main class="section"><h2>Page not found</h2><p class="section__lede"><a class="inline-link" href="#/">Back to the start</a></p></main>${Q9()}`,window.scrollTo(0,0)};window.addEventListener(`hashchange`,sS),sS();
+  </main>${aS()}`,document.title=`Griddle v2, rebuilt for a modern age`,X9.push(I9(Y9.querySelector(`[data-bg]`)));let t=matchMedia(dS),n=Y9.querySelector(`[data-hero-grid] [data-stage]`),r=null,i=()=>{t.matches&&!r?r=Q8(G9,K9,n):!t.matches&&r&&(r(),r=null)};t.addEventListener(`change`,i),i(),X9.push(()=>{t.removeEventListener(`change`,i),r?.()})},mS=()=>{X9.forEach(e=>e()),X9=[];let e=location.hash.replace(/^#\/?/,``),t=S9.find(t=>t.path===e);e===``?pS():t?lS(t):Y9.innerHTML=`${Z9(``)}<main class="section"><h2>Page not found</h2><p class="section__lede"><a class="inline-link" href="#/">Back to the start</a></p></main>${aS()}`,iS(),window.scrollTo(0,0)};window.addEventListener(`hashchange`,mS),mS();
