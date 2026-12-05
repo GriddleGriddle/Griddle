@@ -1,0 +1,10 @@
+{
+  "name": "griddle-site",
+  "private": true,
+  "type": "module",
+  "description": "Docs site extras. Kept apart from the library package so three.js never reaches the library's dependencies.",
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0"
+  }
+}

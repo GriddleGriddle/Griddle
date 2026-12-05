@@ -1,45 +1,35 @@
-Griddle
-=======
+# Griddle v2 · Effect UI
 
-[Needs more maintainers - Please see this issue](https://github.com/GriddleGriddle/Griddle/issues/848)
+Griddle as an [Effect UI](https://ui.effect.website/) component (`effect` 4.2.0, which ships Effect UI as `effect/ui`, `effect/ui/html` and `effect/ui/kit`), with a headless core and v1-style plugins.
 
-An ultra customizable datagrid component for React
-----------
+The React version (Griddle v1, `griddle-react`) lives on the `v1` branch. Its docs are archived at https://griddlegriddle.github.io/Griddle/docs/ (older v0: https://griddlegriddle.github.io/v0-docs/). See the migration page on the docs site for what matches v1.
 
-[![Gitter](https://badges.gitter.im/JoinChat.svg)](https://gitter.im/DynamicTyped/Griddle?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) [![Build Status](https://travis-ci.org/GriddleGriddle/Griddle.svg?branch=master)](https://travis-ci.org/GriddleGriddle/Griddle)
+```ts
+// Headless, no Effect needed
+const g = createGriddle({ data, pageSize: 20, plugins: [VirtualScrollPlugin({ rowHeight: 28, viewportHeight: 280 })] })
+g.handlers.toggleSort("name"); g.getView() // { rows, columns, pagination, window, filter, ... } plain data
 
-----------
+// Headless, Effect
+const g = yield* makeHeadless({ data })      // or GriddleService.layer({ data })
+yield* g.actions.setPage(2); const view = yield* g.view; g.changes // Stream<GriddleView>
 
-Please check out the [documentation and examples](http://griddlegriddle.github.io/Griddle/).
+// Effect UI
+const Grid = makeGriddle({ plugins: [LocalPlugin(), MyPlugin] })
+Grid(h, { props: { data, config: { pageSize: 10 } } })
+```
 
-TLDR: Griddle now has a customizable architecture that allows for one-off customizations or reusable plugins. These customization options allow for overriding everything from components, to internal datagrid state management, and more.
+Plugin shape (all fields optional, composed in order, later wins): `initialState`, `components`, `styles`, `reducers`, `selectors`, `events`. `LocalPlugin` (client-side sort/filter/page) is included by default; pass `local: false` for server-side data.
 
-----------
+`pnpm install && pnpm test && pnpm typecheck`; `pnpm dev` runs the demo (`demo/main.ts`).
 
-To use Griddle:
+## Docs site
 
-`npm install griddle-react`
+`pnpm site:dev` runs the docs site with live examples (port 5392). `pnpm site:build` builds it to `site/dist`, `pnpm site:preview` serves the build, and `pnpm site:check` clicks through every page in headless Chromium and fails on console errors. Source is in `site/`.
 
-----------
+## Performance
 
-To run from source:
+`pnpm bench` runs a headless benchmark (10k and 100k rows). The pipeline is memoized per stage by dependency identity and the virtual scroll plugin uses Effect UI's `VirtualList`.
 
-1. `npm install`
-2. `npm run storybook`
+## Prior art and credits
 
-----------
-
-### Issues: ###
-
-If you run into an issue in Griddle please let us know through the issue tracker. It is incredibly helpful if you create a failing test(s) and/or a storybook story that demonstrates the issue as a pull request and reference this pull request in the issue. To add a storybook story, navigate to `/stories/index.js` and add a story to the `storiesOf('Bug fixes' ...)` section. 
-
-### Contributing: ###
-
-Please feel free submit any bugs. Any questions should go in the [Gitter chat](https://gitter.im/DynamicTyped/Griddle) channel or [stackoverflow](http://stackoverflow.com/). Pull requests are welcome but if you have an idea please post as an issue first to make sure everyone is on the same-page (and to help avoid duplicate work). If you are looking to help out but don't know where to start, please take a look at [approved issues that don't have anyone assigned](https://github.com/GriddleGriddle/Griddle/issues?q=is%3Aopen+label%3Aapproved+no%3Aassignee).
-
-We do most of our initial feature development in the [Storybook](https://github.com/storybooks/react-storybook) stories contained in this project. When you run `npm run storybook`, a web server is setup that quickly provides access to Griddle in various states. All storybook stories are currently in `/stories/index.js`
-
-We would love any help at all but want to call out the following things:
-* Help maintaining 0.x
-* More tests - we have a number of tests in version 1.0 but not quite where we'd like it to be
-* More plugins
+The memoization and windowing ideas follow [TanStack Table](https://github.com/TanStack/table) (MIT, Copyright (c) 2016 Tanner Linsley, read at commit `6d48b56`) and [TanStack Virtual](https://github.com/TanStack/virtual) (MIT, Copyright (c) 2021-present Tanner Linsley, read at commit `35112b8`). They were reimplemented here; no TanStack code was copied and there is no TanStack dependency. See [`THIRD_PARTY_NOTICES.md`](https://github.com/GriddleGriddle/Griddle/blob/master/THIRD_PARTY_NOTICES.md).

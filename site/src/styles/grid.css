@@ -1,0 +1,39 @@
+/* A dark theme for the default Griddle components, written against the stable
+   `griddle-*` class names every component carries. Copy it as a starting point. */
+.griddle-Layout { font: 400 14px/1.4 var(--font-body); color: var(--text-soft); }
+.griddle-Toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.griddle-Filter { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 9px; border: 0; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); font: 400 14px var(--font-body); }
+.griddle-Filter::placeholder { color: var(--text-dim); }
+.griddle-Filter:focus { outline: 0; box-shadow: inset 0 0 0 1px var(--accent); }
+.griddle-SettingsToggle, .griddle-Pagination button { padding: 8px 14px; border-radius: 9px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-soft); font: 500 13px var(--font-body); transition: box-shadow 140ms ease, color 140ms ease; }
+.griddle-SettingsToggle:hover, .griddle-Pagination button:hover:not(:disabled) { color: var(--text); box-shadow: inset 0 0 0 1px var(--text-muted); }
+.griddle-Pagination button:disabled { opacity: .4; cursor: default; }
+.griddle-Table, .griddle-TableInner { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.griddle-Table { border-radius: 10px; }
+.griddle-HeaderCell { position: sticky; top: 0; background: var(--surface-2); text-align: left; padding: 0; border-bottom: 1px solid var(--line-strong); font: 500 12px var(--font-mono); letter-spacing: .03em; text-transform: uppercase; color: var(--text-muted); }
+.griddle-HeaderCell:not(:has(button)) { padding: 10px 14px; }
+.griddle-SortButton { width: 100%; text-align: left; padding: 10px 14px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.griddle-SortButton:hover { color: var(--text); }
+.griddle-HeaderCell[aria-sort="ascending"], .griddle-HeaderCell[aria-sort="descending"] { color: var(--accent); }
+.griddle-Cell { padding: 9px 14px; border-bottom: 1px solid var(--line); height: 32px; white-space: nowrap; }
+.griddle-Row:hover .griddle-Cell { background: #ffffff06; }
+.griddle-Pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 12px; color: var(--text-muted); font-size: 13px; }
+.griddle-PageDropdown { margin: 0 4px; padding: 6px 8px; border-radius: 8px; border: 0; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); font: 500 13px var(--font-body); }
+.griddle-Settings { margin: 0 0 12px; padding: 12px 16px; border: 0; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.griddle-Settings legend { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); padding: 0 6px; }
+.griddle-Settings input[type="number"] { width: 64px; padding: 4px 6px; border-radius: 6px; border: 0; background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.griddle-Settings input[type="checkbox"] { accent-color: var(--accent); }
+.griddle-NoResults, .griddle-Loading { padding: 28px; text-align: center; color: var(--text-muted); border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+.griddle-virtual { border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+/* example-specific hooks used by the custom examples */
+.score { display: inline-flex; align-items: center; gap: 8px; }
+.score__bar { display: inline-block; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--glow-a), var(--glow-b)); }
+.team-red { color: #ff8a8a; } .team-blue { color: #7fb5ff; } .team-green { color: #7be3a1; } .team-gold { color: #ffd166; }
+.is-selected .griddle-Cell { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.is-top .griddle-Cell { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.hot { color: var(--accent); font-weight: 600; }
+.demo-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+.demo-btn { padding: 8px 14px; border-radius: 9px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-soft); font: 500 13px var(--font-body); }
+.demo-btn:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--text-muted); }
+.selectable-hint { color: var(--text-dim); }
+.griddle-Row { cursor: default; }

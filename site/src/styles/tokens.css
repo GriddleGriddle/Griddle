@@ -1,0 +1,24 @@
+/* Design tokens. Same palette and type roles as the native-surface docs site
+   (dark neutral surfaces, hairline borders, one ice-blue accent), re-declared here; no code is shared. */
+:root {
+  --bg: #06070a;
+  --surface: #0e1015;
+  --surface-2: #151821;
+  --line: #ffffff14;
+  --line-strong: #ffffff33;
+  --text: #f2f5f9;
+  --text-soft: #c4cad4;
+  --text-muted: #98a2b3;
+  --text-dim: #7d8799;
+  --glow: #22d3ee;
+  --glow-2: #8b5cf6;
+  --accent: #8fd3ff;
+  --glow-a: #6fb8f0;
+  --glow-b: #3b6fd4;
+  --ok: #8fd3ff;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 12px;
+  --nav-h: 64px;
+}
