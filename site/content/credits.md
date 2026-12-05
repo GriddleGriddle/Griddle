@@ -13,7 +13,7 @@ The memoization and windowing ideas follow two MIT licensed projects:
 - [TanStack Table](https://github.com/TanStack/table), Copyright (c) 2016 Tanner Linsley (read at commit `6d48b56`). Idea used: row-model stages that recompute only when their inputs change identity.
 - [TanStack Virtual](https://github.com/TanStack/virtual), Copyright (c) 2021-present Tanner Linsley (read at commit `35112b8`). Idea used: a memo keyed on dependencies, and window math with overscan.
 
-They were reimplemented for Griddle. **No TanStack code was copied and there is no TanStack dependency.** The full notices are in [`THIRD_PARTY_NOTICES.md`](https://github.com/GriddleGriddle/Griddle/blob/master/THIRD_PARTY_NOTICES.md).
+They were reimplemented for Griddle. **No TanStack code was copied and there is no TanStack dependency.** The full notices are in [`THIRD_PARTY_NOTICES.md`](https://github.com/GriddleGriddle/Griddle/blob/main/THIRD_PARTY_NOTICES.md).
 
 ## Effect UI
 

@@ -32,4 +32,4 @@ Plugin shape (all fields optional, composed in order, later wins): `initialState
 
 ## Prior art and credits
 
-The memoization and windowing ideas follow [TanStack Table](https://github.com/TanStack/table) (MIT, Copyright (c) 2016 Tanner Linsley, read at commit `6d48b56`) and [TanStack Virtual](https://github.com/TanStack/virtual) (MIT, Copyright (c) 2021-present Tanner Linsley, read at commit `35112b8`). They were reimplemented here; no TanStack code was copied and there is no TanStack dependency. See [`THIRD_PARTY_NOTICES.md`](https://github.com/GriddleGriddle/Griddle/blob/master/THIRD_PARTY_NOTICES.md).
+The memoization and windowing ideas follow [TanStack Table](https://github.com/TanStack/table) (MIT, Copyright (c) 2016 Tanner Linsley, read at commit `6d48b56`) and [TanStack Virtual](https://github.com/TanStack/virtual) (MIT, Copyright (c) 2021-present Tanner Linsley, read at commit `35112b8`). They were reimplemented here; no TanStack code was copied and there is no TanStack dependency. See [`THIRD_PARTY_NOTICES.md`](https://github.com/GriddleGriddle/Griddle/blob/main/THIRD_PARTY_NOTICES.md).
