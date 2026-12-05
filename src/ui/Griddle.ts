@@ -1,4 +1,4 @@
-import { UiSchema } from "effect/ui"
+import { UiSchema, View } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { composePlugins, initialStateFor, memoFor, notifyEvents, reduce, resolveSelectors } from "../compose.ts"
@@ -80,7 +80,11 @@ export const makeGriddle = (options: GriddleOptions = {}) => {
         cls,
         components: composed.components as Record<ComponentName, any>
       }
-      return composed.components.Layout(h, ctx)
+      // Plugin components are typed loosely (`ComponentImpl` returns `any`), which would
+      // otherwise make the grid's requirements `any` and break `Layer.launch(...)` in apps.
+      // Griddle's components need no services, so pin the view to `R = never`.
+      const layout: View.Content<typeof GriddleMessage.Type, never> = composed.components.Layout(h, ctx)
+      return layout
     }
   })
 }
