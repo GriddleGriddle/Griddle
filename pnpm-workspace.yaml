@@ -1,1 +1,5 @@
+packages:
+  - "."
+  - "site"
+
 minimumReleaseAge: 0

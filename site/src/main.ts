@@ -164,7 +164,7 @@ const home = () => {
     <section class="hero">
       <div class="hero__copy">
         <h1 class="hero__headline">Griddle v2, rebuilt for a modern age<span class="hero__stop">.</span></h1>
-        <p class="hero__dek">A datagrid built on EffectUI, for apps written with Effect.</p>
+        <p class="hero__dek">A datagrid built on EffectUI</p>
         <p class="hero__sub">Sorting, filtering, paging and virtual scrolling, with custom columns, cells and plugins. Every example in these docs runs the real component.</p>
         <div class="hero__ctas">
           <a class="btn btn-primary" href="#/guide/quick-start">Quick start</a>
