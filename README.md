@@ -4,6 +4,12 @@ Griddle as an [Effect UI](https://ui.effect.website/) component (`effect` 4.2.0,
 
 The React version (Griddle v1, `griddle-react`) lives on the `v1` branch. Its docs are archived at https://griddlegriddle.github.io/Griddle/docs/ (older v0: https://griddlegriddle.github.io/v0-docs/). See the migration page on the docs site for what matches v1.
 
+```sh
+npm install griddle-effect effect
+```
+
+`effect` (4.2.0 or later in the 4.x line) is a peer dependency.
+
 ```ts
 // Headless, no Effect needed
 const g = createGriddle({ data, pageSize: 20, plugins: [VirtualScrollPlugin({ rowHeight: 28, viewportHeight: 280 })] })
@@ -20,7 +26,7 @@ Grid(h, { props: { data, config: { pageSize: 10 } } })
 
 Plugin shape (all fields optional, composed in order, later wins): `initialState`, `components`, `styles`, `reducers`, `selectors`, `events`. `LocalPlugin` (client-side sort/filter/page) is included by default; pass `local: false` for server-side data.
 
-`pnpm install && pnpm test && pnpm typecheck`; `pnpm dev` runs the demo (`demo/main.ts`).
+To work on the repo: `pnpm install && pnpm test && pnpm typecheck`; `pnpm dev` runs the demo (`demo/main.ts`).
 
 ## Docs site
 

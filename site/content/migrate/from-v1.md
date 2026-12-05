@@ -1,6 +1,6 @@
 # Migrating from v1
 
-v1 is `griddle-react` 1.14.0 (React 16, Redux). The v1 docs stay online: [Griddle v1 docs](https://griddlegriddle.github.io/Griddle/docs/).
+v1 is `griddle-react` 1.13.1 (React 16, Redux). The v1 docs stay online: [Griddle v1 docs](https://griddlegriddle.github.io/Griddle/docs/).
 
 > **How close is it?** The most-used v1 APIs are in. The three known differences below are the ones found so far, and not every v1 behavior has been compared against v2.
 
