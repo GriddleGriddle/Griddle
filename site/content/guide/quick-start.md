@@ -1,8 +1,16 @@
 # Quick start
 
-Run Griddle 2 from the repository, then drop a grid into an Effect UI view.
+Install Griddle 2 from npm, then drop a grid into an Effect UI view.
 
-## Run the docs and playground
+## Install
+
+```sh
+npm install griddle-effect effect
+```
+
+`effect` is a peer dependency (4.2.0 or later in the 4.x line), so your app and Griddle share one copy of Effect.
+
+## Run the docs from the repository
 
 ```sh
 git clone https://github.com/GriddleGriddle/Griddle

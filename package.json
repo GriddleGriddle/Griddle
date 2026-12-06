@@ -1,6 +1,6 @@
 {
   "name": "griddle-effect",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.1",
   "description": "Griddle as an Effect UI component with a headless Effect core and v1-style plugins.",
   "license": "MIT",
   "repository": {

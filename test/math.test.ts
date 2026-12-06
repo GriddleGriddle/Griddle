@@ -40,8 +40,9 @@ describe("filterRows", () => {
 })
 
 describe("pagination", () => {
-  it("maxPage is at least 1", () => {
+  it("maxPage is at least 1 for empty and partial pages", () => {
     expect(maxPage(0, 10)).toBe(1)
+    expect(maxPage(3, 10)).toBe(1)
     expect(maxPage(10, 10)).toBe(1)
     expect(maxPage(11, 10)).toBe(2)
     expect(maxPage(5, 0)).toBe(1)

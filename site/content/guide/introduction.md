@@ -2,7 +2,7 @@
 
 Griddle 2 is the customizable datagrid, rebuilt for EffectUI. It keeps plugins, replaceable components and declarative columns, and adds virtual scrolling and a headless core.
 
-> **Alpha.** This is `griddle-effect` 2.0.0-alpha.0. It is not published to npm yet and it is not 1:1 with v1. The [migration page](#/migrate/from-v1) lists exactly what matches and what does not.
+> **Alpha.** This is `griddle-effect` 2.0.0-alpha.1, published on npm. It is not 1:1 with v1. The [migration page](#/migrate/from-v1) lists exactly what matches and what does not.
 
 ## What you get
 
@@ -15,7 +15,7 @@ Griddle 2 is the customizable datagrid, rebuilt for EffectUI. It keeps plugins, 
 
 ## Using the React version?
 
-The documentation for the React version (`griddle-react` 1.14.0) is still online: [View legacy React docs](https://griddlegriddle.github.io/Griddle/docs/).
+The documentation for the React version (`griddle-react` 1.13.1) is still online: [View legacy React docs](https://griddlegriddle.github.io/Griddle/docs/).
 
 ## Next
 

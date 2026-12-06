@@ -42,4 +42,4 @@ const Demo = Html.component({ name: "Demo", props: Schema.Struct({}), model: Sch
 void Griddle
 
 const Main = BrowserHost.mount(Demo, {}, document.getElementById("app")!)
-Layer.launch(Main as Layer.Layer<never>).pipe(Effect.runFork)
+Layer.launch(Main).pipe(Effect.runFork)
